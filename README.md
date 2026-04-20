@@ -166,7 +166,7 @@ Cloudflare).
 ## Project structuur
 
 ```
-efteling_config.py         credentials (env) + APK-afkomstige keys
+efteling_config.py         credentials (env) + keys
 efteling_auth.py           AWS Cognito login
 efteling_photos_client.py  herbruikbare client-klasse
 efteling_cli.py            command-line interface
@@ -176,14 +176,12 @@ docs/
   screenshots/             terminal-screenshots voor de README
 ```
 
-## Bronnen in de APK
+---
 
-- `sources/Tn/a.java` - X-Api-Key / X-Api-Version interceptor
-- `sources/Tn/b.java` - X-App-* headers interceptor
-- `sources/Tn/c.java` - Authorization Bearer interceptor
-- `sources/Pn/a.java` - Encrypted Cognito User Pool configuratie
-- `sources/Nn/b.java` - Decryptie-algoritme voor `ENCRYPTED_*` strings
-- `sources/jn/a.java` - Retrofit base URL: `https://api.efteling.com/`
+## Hoe is dit gemaakt
+
+Alle endpoints, headers en authenticatie-details zijn gereverse-engineerd
+uit de publieke Efteling Android-app (v5.13.1).
 
 ## Licentie
 
