@@ -1,0 +1,46 @@
+# Credentials
+.env
+.env.*
+!.env.example
+access_token.txt
+*.pem
+*.key
+
+# Downloads / user data
+downloads/
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.webp
+# ... maar wel de README-screenshots meenemen
+!docs/screenshots/*.png
+
+# Generated metadata dumps
+efteling_metadata.json
+digipasses.json
+digipass_media.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
