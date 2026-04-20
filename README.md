@@ -1,8 +1,7 @@
 # Efteling Actiefoto CLI
 
 **Unofficial Python client + CLI voor het ophalen van je eigen Efteling
-DigiPass foto's en video's.** Gebouwd door reverse-engineering van de
-publieke Efteling Android-app (v5.13.1).
+DigiPass foto's en video's.**
 
 <p align="center">
   <img src="docs/screenshots/cli-list.png" alt="Efteling CLI - list command" width="760">
@@ -11,14 +10,15 @@ publieke Efteling Android-app (v5.13.1).
 > **Disclaimer**  
 > Dit project is niet gelieerd aan, onderschreven door of gesponsord door
 > Efteling B.V. of Pomvom. Gebruik het uitsluitend met je **eigen**
-> account en binnen de voorwaarden van Efteling. Het kan op elk moment
-> stoppen met werken als de app/API verandert.
+> account en binnen de voorwaarden van Efteling. Reverse-engineerd uit
+> de Efteling APK; kan op elk moment stoppen met werken als de app/API
+> verandert.
 
 ---
 
 ## Features
 
-- Login via AWS Cognito User Pool (zoals de echte app)
+- Login via AWS Cognito (zoals de echte app)
 - Alle gelinkte DigiPassen ophalen
 - Foto's + video's per attractie / bezoekdag oplijsten
 - Thumbnails downloaden naar lokale mappen (per bezoekdag gesorteerd)
@@ -51,12 +51,11 @@ publieke Efteling Android-app (v5.13.1).
 
 ## Beperking: originele kwaliteit
 
-Zonder een **betaalde, actieve Digital Photo Pass** levert de
-Efteling/Pomvom CDN uitsluitend de thumbnail (~10-20 KB JPEG). De API
-markeert media-items dan met `canDownload: false`. Er is geen
-client-side bypass: de originele foto/video wordt server-side alleen
-vrijgegeven als je account die rechten heeft. Met een actieve DigiPass
-krijg je via dezelfde client de hi-res bestanden.
+Zonder een **betaalde, actieve Digital Photo Pass** krijg je uitsluitend
+de thumbnail (~10-20 KB JPEG). Er is geen client-side bypass: de
+originele foto/video wordt server-side alleen vrijgegeven als je account
+die rechten heeft. Met een actieve DigiPass krijg je via dezelfde client
+automatisch de hi-res bestanden.
 
 ---
 
@@ -83,8 +82,8 @@ Of geef ze mee via CLI-flags:
 python efteling_cli.py --user jouw@mail.nl --password xxxx list
 ```
 
-De credentials worden alleen lokaal gebruikt om bij AWS Cognito in te
-loggen; er wordt niets extern opgeslagen of gelogd.
+De credentials worden alleen lokaal gebruikt om in te loggen; er wordt
+niets extern opgeslagen of gelogd.
 
 ---
 
@@ -130,39 +129,6 @@ if client.login():
 
 ---
 
-## API-endpoints (gereverse-engineerd)
-
-Alles via `https://api.efteling.com`:
-
-| Methode | Path | Omschrijving |
-|---|---|---|
-| GET | `/app/api/digipass` | Lijst van je DigiPassen |
-| GET | `/app/api/digipass/media` | Alle foto's/video's |
-| GET | `/app/api/digipass/media?fileId=X` | Info over 1 media-item |
-| GET | `/app/api/digipass/media/preview?poiId=X&photoId=X` | Preview bij attractie |
-
-Vereiste headers (automatisch door de client gezet):
-
-```
-Authorization: Bearer <cognito-access-token>
-X-Api-Key:      <gedecrypteerd uit APK>
-X-Api-Version:  9
-X-App-Version:  5.13.1
-X-App-Name:     Efteling
-X-App-ID:       nl.efteling.android
-X-App-Platform: Android
-X-App-Language: nl
-Accept-Language: nl
-X-App-Timezone: Europe/Amsterdam
-X-App-DeviceId: <per installatie>
-```
-
-Media-CDN: `https://media.pomvom.com/uk/ef/<fileId>/thumb.jpg`
-(Pomvom = de onride-fotopartner, gehost via Google Cloud Storage achter
-Cloudflare).
-
----
-
 ## Project structuur
 
 ```
@@ -175,13 +141,6 @@ scripts/
 docs/
   screenshots/             terminal-screenshots voor de README
 ```
-
----
-
-## Hoe is dit gemaakt
-
-Alle endpoints, headers en authenticatie-details zijn gereverse-engineerd
-uit de publieke Efteling Android-app (v5.13.1).
 
 ## Licentie
 
